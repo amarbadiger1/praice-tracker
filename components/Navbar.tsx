@@ -7,7 +7,7 @@ const Navbar = () => {
   const session = useSession();
   const router = useRouter();
   const handleLogout = async () => {
-    await signOut({ callbackUrl: "/login" });
+    await signOut();
   };
 
   return (
@@ -17,7 +17,12 @@ const Navbar = () => {
       </h1>
       <div className="flex items-center justify-center gap-4">
         {session.status != "authenticated" || (
-          <CgProfile className="text-2xl" />
+          <CgProfile
+            onClick={() => {
+              router.push("/profile");
+            }}
+            className="text-2xl cursor-pointer"
+          />
         )}
 
         {session.status == "authenticated" ? (
