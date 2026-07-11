@@ -2,10 +2,13 @@
 import { signOut, useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { CgProfile } from "react-icons/cg";
+import { useSelector } from "react-redux";
 
 const Navbar = () => {
   const session = useSession();
   const router = useRouter();
+  const user = useSelector((state: any) => state?.user);
+
   const handleLogout = async () => {
     await signOut();
   };
@@ -16,13 +19,23 @@ const Navbar = () => {
         Price Tracker
       </h1>
       <div className="flex items-center justify-center gap-4">
-        {session.status != "authenticated" || (
-          <CgProfile
+        {session.status === "authenticated" && (
+          <div
             onClick={() => {
               router.push("/profile");
             }}
-            className="text-2xl cursor-pointer"
-          />
+            className="cursor-pointer"
+          >
+            {user?.image ? (
+              <img
+                src={user?.image}
+                alt="Profile"
+                className="w-8 h-8 rounded-full"
+              />
+            ) : (
+              <CgProfile className="w-7 h-7 font-light" />
+            )}
+          </div>
         )}
 
         {session.status == "authenticated" ? (

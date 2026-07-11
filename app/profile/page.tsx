@@ -1,12 +1,21 @@
 "use client";
 
-import { RootState } from "@/store/store";
-import Image from "next/image";
 import { useSelector } from "react-redux";
 import moment from "moment";
+import Image from "next/image";
+import { CgProfile } from "react-icons/cg";
+import { useRouter } from "next/navigation";
 
 const ProfilePage = () => {
-  const user = useSelector((state: any) => state?.user?.user);
+  const user = useSelector((state: any) => state?.user);
+  const router = useRouter();
+  const handleEditProfile = () => {
+    try {
+      router.push(`/editprofile/${user?.id}`);
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 text-white px-6 py-10">
@@ -14,13 +23,17 @@ const ProfilePage = () => {
         <div className="rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl shadow-2xl">
           {/* Header */}
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center">
-            {/* <Image
-              src=""
-              alt="Profile"
-              width={90}
-              height={90}
-              className="rounded-full border-2 border-blue-500"
-            /> */}
+            {user?.image ? (
+              <Image
+                src={user.image}
+                alt="Profile"
+                width={90}
+                height={90}
+                className="rounded-full border-2 border-blue-500"
+              />
+            ) : (
+              <CgProfile className="text-7xl" />
+            )}
 
             <div>
               <h1 className="text-3xl font-bold">{user?.name}</h1>
@@ -75,11 +88,14 @@ const ProfilePage = () => {
 
           {/* Actions */}
           <div className="mt-8 flex gap-4">
-            <button className="rounded-lg bg-blue-600 px-5 py-2.5 font-semibold transition hover:bg-blue-700">
+            <button
+              className="rounded-lg bg-blue-600 px-5 py-2.5 font-semibold transition hover:bg-blue-700 cursor-pointer"
+              onClick={handleEditProfile}
+            >
               Edit Profile
             </button>
 
-            <button className="rounded-lg border border-red-500/30 bg-red-500/10 px-5 py-2.5 font-semibold text-red-400 transition hover:bg-red-500 hover:text-white">
+            <button className="rounded-lg border border-red-500/30 bg-red-500/10 px-5 py-2.5 font-semibold text-red-400 transition hover:bg-red-500 hover:text-white cursor-pointer">
               Sign Out
             </button>
           </div>

@@ -35,7 +35,7 @@ export async function GET(req: NextRequest) {
         id: user.id,
         name: user.name,
         email: user.email,
-        image: user.email,
+        image: user.image,
         createdAt: user.createdAt,
       },
     });
