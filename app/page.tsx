@@ -1,12 +1,36 @@
 "use client";
 
 import Navbar from "@/components/Navbar";
+import Products from "@/components/Products";
+import axios from "axios";
 import { useSession } from "next-auth/react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 export default function Home() {
   const session = useSession();
   const router = useRouter();
+  const [urlInput, setUrlInput] = useState("");
+
+  const [loading, setloading] = useState(false);
+
+  const handleClick = async (e: any) => {
+    e.preventDefault();
+    if (urlInput == "") {
+      alert("Please Enter something");
+      return;
+    }
+    try {
+      setloading(true);
+      const result = await axios.post("/api/product", { url: urlInput });
+      // console.log(result.data);
+      setloading(false);
+    } catch (error) {
+      setloading(false);
+      console.log(error);
+    }
+  };
 
   return (
     <div className="relative min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 text-white overflow-hidden">
@@ -35,20 +59,26 @@ export default function Home() {
         <div className="mt-10 flex w-full max-w-2xl rounded-xl border border-white/10 bg-white/5 p-2 backdrop-blur-lg">
           <input
             type="text"
+            value={urlInput}
+            onChange={(e) => {
+              setUrlInput(e.target.value);
+            }}
             placeholder="Paste product URL..."
             className="flex-1 bg-transparent px-4 text-sm outline-none placeholder:text-gray-500"
           />
 
           <button
+            disabled={loading}
             className="rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-2.5 text-sm font-semibold transition hover:scale-105 cursor-pointer"
-            onClick={() => {
+            onClick={(e) => {
               if (session.status != "authenticated") {
                 router.push("/login");
               } else {
+                handleClick(e);
               }
             }}
           >
-            Track
+            {loading ? "Loading..." : "Track"}
           </button>
         </div>
 
@@ -65,6 +95,18 @@ export default function Home() {
             🛒 Multiple Stores
           </span>
         </div>
+      </section>
+
+      <section className="flex flex-col items-center justify-center py-16">
+        {session.status === "authenticated" ? (
+          <Products />
+        ) : (
+          <div className="text-center">
+            <p className="text-gray-500">
+              Please sign in to view and track your products.
+            </p>
+          </div>
+        )}
       </section>
     </div>
   );

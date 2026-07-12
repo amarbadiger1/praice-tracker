@@ -19,7 +19,20 @@ model User {
   image    String?
   password String?
 
-  createdAt DateTime @default(now())
-  updateAt  DateTime @updatedAt
+  createdAt DateTime  @default(now())
+  updateAt  DateTime  @updatedAt
+  products  Product[]
 }
 
+model Product {
+  id           String  @id @default(cuid())
+  url          String  @unique
+  title        String
+  image        String?
+  currentPrice Float
+  userId       String
+  user         User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

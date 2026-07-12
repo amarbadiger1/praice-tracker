@@ -9,7 +9,7 @@ const UserSync = () => {
   const fetchUser = async () => {
     try {
       const result = await axios.get("/api/user");
-      console.log("This is From REdux", result.data.user);
+
       dispatch(setUser(result?.data?.user));
     } catch (error) {
       console.log(error);
