@@ -1,36 +1,165 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🛒 Price Tracker
 
-## Getting Started
+A full-stack price tracking application built with **Next.js**, **Prisma**, and **Supabase PostgreSQL** that allows users to track products from supported e-commerce websites. The application periodically checks product prices using scheduled cron jobs, stores price history, and automatically sends email notifications whenever a product's price drops.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## ✨ Features
+
+- 🔐 User authentication
+- ➕ Add products to track using a product URL
+- 🤖 Automatic product scraping
+- 💰 Real-time price tracking
+- 📈 Price history storage
+- 📧 Email notifications on price drops
+- ⏰ Automated price checks using Vercel Cron Jobs
+- 🛡️ Protected cron endpoint using a secret token
+- 💾 Persistent PostgreSQL database with Prisma ORM
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+
+- Next.js (App Router)
+- React
+- TypeScript
+- Tailwind CSS
+
+### Backend
+
+- Next.js Route Handlers
+- Prisma ORM
+- Supabase PostgreSQL
+
+### Authentication
+
+- NextAuth.js
+
+### Scraping
+
+- Firecrawl
+
+### Notifications
+
+- Nodemailer
+
+### Deployment
+
+- Vercel
+
+---
+
+## 🚀 How It Works
+
+1. User signs in.
+2. User submits a product URL.
+3. Product information is scraped and stored.
+4. Vercel Cron Jobs periodically scrape the latest price.
+5. If the price changes:
+   - A new price history record is created.
+   - The product is updated.
+6. If the price drops:
+   - An email notification is sent to the user.
+
+---
+
+## 📂 Project Structure
+
+```text
+app/
+ ├── api/
+ │    ├── auth/
+ │    ├── cron/
+ │    └── products/
+
+lib/
+ ├── prisma.ts
+ ├── firecrawl.ts
+ └── sendEmail.ts
+
+prisma/
+ └── schema.prisma
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ⚙️ Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a `.env.local` file:
 
-## Learn More
+```env
+DATABASE_URL=
 
-To learn more about Next.js, take a look at the following resources:
+NEXTAUTH_SECRET=
+NEXTAUTH_URL=
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+EMAIL_USER=
+EMAIL_PASS=
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+CRON_SECRET=
 
-## Deploy on Vercel
+FIRECRAWL_API_KEY=
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## ⏰ Cron Job
+
+Example `vercel.json`:
+
+```json
+{
+  "crons": [
+    {
+      "path": "/api/cron",
+      "schedule": "0 * * * *"
+    }
+  ]
+}
+```
+
+---
+
+## 📧 Email Notifications
+
+When a product's price decreases, the application automatically sends an email containing:
+
+- Product name
+- Previous price
+- Current price
+- Product URL
+
+---
+
+## ▶️ Running Locally
+
+```bash
+npm install
+npx prisma generate
+npx prisma migrate dev
+npm run dev
+```
+
+---
+
+## 📌 Future Improvements
+
+- SMS notifications
+- Support for more e-commerce websites
+- Price analytics dashboard
+- Wishlist management
+- Browser extension
+
+---
+
+## 📄 License
+
+MIT License
+
+---
+
+## 👨‍💻 Author
+
+**Amar Badiger**

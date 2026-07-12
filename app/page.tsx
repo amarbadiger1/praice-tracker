@@ -4,7 +4,6 @@ import Navbar from "@/components/Navbar";
 import Products from "@/components/Products";
 import axios from "axios";
 import { useSession } from "next-auth/react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
