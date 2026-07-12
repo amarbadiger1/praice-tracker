@@ -33,6 +33,16 @@ model Product {
   userId       String
   user         User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  priceHistories PriceHistory[]
+}
+
+model PriceHistory {
+  id        String   @id @default(cuid())
+  price     Float
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 }

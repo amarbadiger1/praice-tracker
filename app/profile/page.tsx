@@ -29,6 +29,7 @@ const ProfilePage = () => {
                 alt="Profile"
                 width={90}
                 height={90}
+                priority
                 className="rounded-full border-2 border-blue-500"
               />
             ) : (
