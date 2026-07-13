@@ -1,5 +1,5 @@
 "use client";
-import { signIn, useSession } from "next-auth/react";
+import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
@@ -7,6 +7,7 @@ import { FcGoogle } from "react-icons/fc";
 
 const Login = () => {
   const router = useRouter();
+
   const [data, setData] = useState<{ email: string; password: string }>({
     email: "",
     password: "",
@@ -28,6 +29,7 @@ const Login = () => {
       if (result?.ok == true) {
         router.push("/");
       }
+      console.log(result);
     } catch (error: any) {
       toast.error("Something Went Wrong");
     }
@@ -72,12 +74,6 @@ const Login = () => {
               placeholder="Enter your password"
               className="w-full rounded-lg border border-white/10 bg-white/10 px-4 py-3 text-white placeholder:text-gray-500 outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500/30"
             />
-          </div>
-
-          <div className="flex items-center justify-between text-sm">
-            <button type="button" className="text-blue-400 hover:text-blue-300">
-              Forgot Password?
-            </button>
           </div>
 
           <button

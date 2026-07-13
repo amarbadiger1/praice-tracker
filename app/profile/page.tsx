@@ -45,24 +45,6 @@ const ProfilePage = () => {
             </div>
           </div>
 
-          {/* Stats */}
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3">
-            <div className="rounded-xl border border-white/10 bg-white/5 p-5 text-center">
-              <h2 className="text-3xl font-bold text-cyan-400">18</h2>
-              <p className="mt-2 text-gray-400">Tracked Products</p>
-            </div>
-
-            <div className="rounded-xl border border-white/10 bg-white/5 p-5 text-center">
-              <h2 className="text-3xl font-bold text-green-400">12</h2>
-              <p className="mt-2 text-gray-400">Price Alerts</p>
-            </div>
-
-            <div className="rounded-xl border border-white/10 bg-white/5 p-5 text-center">
-              <h2 className="text-3xl font-bold text-yellow-400">₹8,450</h2>
-              <p className="mt-2 text-gray-400">Money Saved</p>
-            </div>
-          </div>
-
           {/* Account Info */}
           <div className="mt-10 rounded-xl border border-white/10 bg-white/5 p-6">
             <h2 className="mb-5 text-xl font-semibold">Account Information</h2>

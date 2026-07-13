@@ -2,8 +2,10 @@ import React, { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { setUser } from "@/store/features/userSlice";
 import axios from "axios";
+import { useSession } from "next-auth/react";
 
 const UserSync = () => {
+  const session = useSession();
   const dispatch = useDispatch();
 
   const fetchUser = async () => {
@@ -16,8 +18,10 @@ const UserSync = () => {
     }
   };
   useEffect(() => {
-    fetchUser();
-  });
+    if (session.status === "authenticated") {
+      fetchUser();
+    }
+  }, [session.status, session.data]);
 
   return null;
 };

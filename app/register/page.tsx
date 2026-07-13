@@ -30,8 +30,13 @@ const Register = () => {
     try {
       const result = await axios.post("/api/auth/register", data);
       toast.success(result.data.message);
+      router.push("/login");
     } catch (error) {
-      toast.error("Something Went Wrong");
+      if (axios.isAxiosError(error)) {
+        toast.error(error.response?.data?.message || "Something went wrong");
+      } else {
+        toast.error("Something went wrong");
+      }
     }
   };
   return (
@@ -94,7 +99,7 @@ const Register = () => {
             type="submit"
             className="w-full rounded-lg mt-2 bg-blue-600 py-3 font-semibold text-white transition-all hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-600/30 active:scale-[0.98]"
           >
-            Sign In
+            Sign Up
           </button>
         </form>
         <button
