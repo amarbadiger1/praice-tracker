@@ -4,12 +4,14 @@ import axios from "axios";
 import Image from "next/image";
 import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import toast from "react-hot-toast";
 import { CgProfile } from "react-icons/cg";
 import { useSelector } from "react-redux";
 
 export default function EditProfile() {
   const user = useSelector((state: any) => state?.user);
   const { id } = useParams();
+  const [loading, setLoading] = useState(false);
 
   const [name, setName] = useState("");
 
@@ -39,9 +41,17 @@ export default function EditProfile() {
       formData.append("image", image);
     }
     try {
+      setLoading(true);
       const res = await axios.patch(`/api/edit/${id}`, formData);
+      toast.success(res.data.message);
+      setLoading(false);
     } catch (error) {
-      console.log(error);
+      setLoading(false);
+      if (axios.isAxiosError(error)) {
+        toast.error(error.response?.data?.message || "Something went wrong");
+      } else {
+        toast.error("Something went wrong");
+      }
     }
   };
 
@@ -108,10 +118,11 @@ export default function EditProfile() {
 
           <div className="flex justify-end gap-3 pt-4">
             <button
+              disabled={loading}
               onClick={handleSubmit}
-              className="rounded-lg bg-blue-600 px-5 py-2 font-semibold transition hover:bg-blue-700"
+              className="rounded-lg bg-blue-600 px-5 py-2 font-semibold transition hover:bg-blue-700 cursor-pointer"
             >
-              Save Changes
+              {loading ? "Saving..." : "Save Changes"}
             </button>
           </div>
         </div>

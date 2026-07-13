@@ -12,7 +12,11 @@ interface Product {
   url: string;
 }
 
-const Products = () => {
+interface ProductsProps {
+  refresh: number;
+}
+
+const Products = ({ refresh }: ProductsProps) => {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -29,7 +33,7 @@ const Products = () => {
     };
 
     fetchProducts();
-  }, []);
+  }, [refresh]);
 
   if (loading) {
     return <div className="text-center py-10">Loading...</div>;

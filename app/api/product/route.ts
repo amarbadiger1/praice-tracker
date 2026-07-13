@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
     const existingProduct = await prisma.product.findFirst({
       where: {
         url,
-        userId: session.user.id, // Prefer userId if your schema has it
+        userId: session.user.id,
       },
     });
 
@@ -84,8 +84,6 @@ export async function POST(req: NextRequest) {
       },
     );
   } catch (error) {
-    console.error(error);
-
     return NextResponse.json(
       {
         message: "Internal Server Error",
@@ -116,7 +114,6 @@ export async function GET() {
 
     return NextResponse.json(products);
   } catch (error) {
-   
     return NextResponse.json(
       {
         message: "Server error",

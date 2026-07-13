@@ -1,5 +1,4 @@
 import { Firecrawl } from "firecrawl";
-
 import { z } from "zod";
 
 export const productSchema = z.object({
@@ -16,16 +15,25 @@ export const productSchema = z.object({
 });
 
 export async function scrapeProduct(url: string) {
-  const app = new Firecrawl({ apiKey: process.env.FIRECRAWL_API_KEY });
-  const result = await app.scrape(url, {
-    formats: [
-      {
-        type: "json",
-        schema: productSchema,
-      },
-    ],
-  });
-  return result;
+  try {
+    const app = new Firecrawl({
+      apiKey: process.env.FIRECRAWL_API_KEY,
+    });
+
+    const result = await app.scrape(url, {
+      formats: [
+        {
+          type: "json",
+          schema: productSchema,
+        },
+      ],
+    });
+
+    return result;
+  } catch (error) {
+    console.error("Firecrawl Error:", error);
+    return null;
+  }
 }
 
 export default scrapeProduct;

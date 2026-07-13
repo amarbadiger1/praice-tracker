@@ -29,7 +29,9 @@ export async function GET(req: NextRequest) {
       try {
         const latestPrice = await scrapeProduct(product.url);
 
-        if (!latestPrice.json) continue;
+        if (!latestPrice || !latestPrice.json) {
+          continue;
+        }
 
         if (latestPrice.json.currentPrice !== product.currentPrice) {
           await prisma.$transaction([

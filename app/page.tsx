@@ -6,11 +6,13 @@ import axios from "axios";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import toast from "react-hot-toast";
 
 export default function Home() {
   const session = useSession();
   const router = useRouter();
   const [urlInput, setUrlInput] = useState("");
+  const [counter, setCounter] = useState(0);
 
   const [loading, setloading] = useState(false);
 
@@ -23,11 +25,18 @@ export default function Home() {
     try {
       setloading(true);
       const result = await axios.post("/api/product", { url: urlInput });
-      // console.log(result.data);
+      toast.success(result.data.message);
       setloading(false);
+      setUrlInput("");
+      setCounter((prev) => prev + 1);
     } catch (error) {
       setloading(false);
-      console.log(error);
+      setUrlInput("");
+      if (axios.isAxiosError(error)) {
+        toast.error(error.response?.data?.message || "Something went wrong");
+      } else {
+        toast.error("Something went wrong");
+      }
     }
   };
 
@@ -77,7 +86,7 @@ export default function Home() {
               }
             }}
           >
-            {loading ? "Loading..." : "Track"}
+            {loading ? "Tracking..." : "Track"}
           </button>
         </div>
 
@@ -98,7 +107,7 @@ export default function Home() {
 
       <section className="flex flex-col items-center justify-center py-16">
         {session.status === "authenticated" ? (
-          <Products />
+          <Products refresh={counter} />
         ) : (
           <div className="text-center">
             <p className="text-gray-500">
